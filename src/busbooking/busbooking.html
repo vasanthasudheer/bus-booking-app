@@ -1,0 +1,110 @@
+
+<div class="row">
+    <div class="col-12">
+    <div class="card">
+        <div class="card-header bg-primary text-white" >
+            Bus Booking Application
+        </div>
+        <div class="card">
+            <table class="table table-bordered text-centered">
+                <thead>
+                    <tr>
+                        <th>Sr no</th>
+                        <th>UserName</th>
+                        <th>EmailId</th>
+                        <th>FullName</th>
+                        <th>Role</th>
+                        <th>Password</th>
+                        <th>ProjectName</th>
+                         <th>RefreshToken</th>
+                        <th>Action</th>
+                       
+                    </tr>
+                    </thead>
+                    <tbody>
+  @for (item of BusbookingData(); track $index) {
+    <tr>
+      <td>{{ $index + 1 }}</td>
+      <td>{{ item.userName }}</td>
+      <td>{{ item.emailId }}</td>
+      <td>{{ item.fullName }}</td>
+      <td>{{ item.role }}</td>
+      <td>{{ item.password }}</td>
+      <td>{{ item.projectName }}</td>
+      <td>{{ item.refreshToken }}</td>
+      <td>
+        <button class="btn btn-success" (click)="Edit(item)">Edit</button>
+         <button class="btn btn-danger" (click)="delete(item.userId)">delete</button>
+      </td>   
+    </tr>
+  }
+</tbody>
+
+            </table>
+        </div>
+     </div>
+    </div>
+
+
+
+<div class="row">
+    <div class="col-12">
+    <div class="card">
+        <div class="card-header bg-primary text-white" >
+            NewBusdetails
+        </div>
+        <div class="card">
+             <div class="card-header bg-warning"></div>
+             <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <label>UserName</label>
+                        <input type="text"  [(ngModel)]="newBusObj.userName" class="form-control">
+                    </div>
+                     <div class="col-6">
+                        <label>EmailId</label>
+                        <input type="text" [(ngModel)]="newBusObj.emailId"  class="form-control">
+                    </div>
+                     <div class="col-6">
+                        <label>FullName</label>
+                        <input type="text"  [(ngModel)]="newBusObj.fullName"  class="form-control">
+                    </div>
+                     <div class="col-6">
+                        <label>Role</label>
+                        <input type="text" [(ngModel)]="newBusObj.role"  class="form-control">
+                    </div>
+                    
+                     <div class="col-2">
+                        <label>CreatedDate</label>
+                        <input type="date" [(ngModel)]="newBusObj.createdDate"  class="form-control">
+                    </div>
+                     <div class="col-2">
+                        <label>Password</label>
+                        <input type="password" [(ngModel)]="newBusObj.password" class="form-control">
+                    </div>
+                     <div class="col-2">
+                        <label>ProjectName</label>
+                        <input type="text" [(ngModel)]="newBusObj.projectName"  class="form-control">
+                    </div>
+                    <div class="col-2">
+                        <label>RefreshToken</label>
+                        <input type="text" [(ngModel)]="newBusObj.refreshToken"  class="form-control">
+                    </div>
+                    <div class="col-2">
+                        <label>RefreshTokeExpiryTime</label>
+                        <input type="datetime" [(ngModel)]="newBusObj.refreshTokenExpiryTime"  class="form-control">
+                    </div>
+                    <div class="col-4 text-centered">
+                        @if(newBusObj.userId==0){
+                            <button class="btn btn-secondary" (click)="SavebusData()">Save</button>
+                        }
+                        @else{
+                             <button class="btn btn-secondary" (click)="UpdatebusData()">Update</button> 
+                       }
+                    </div>
+                </div>
+             </div>
+
+        </div>
+    </div>
+</div>
